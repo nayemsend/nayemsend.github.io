@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Nayem Telecom & Automation Hub</title>
+  <title>Nayem — n8n Automation & Digital Hub</title>
   <style>
     :root {
       --bg: #070b14;
-      --surface: rgba(17, 25, 45, 0.72);
+      --surface: rgba(17, 25, 45, 0.78);
       --border: rgba(148, 163, 184, 0.16);
       --text: #f8fafc;
       --muted: #94a3b8;
@@ -22,19 +22,15 @@
     body {
       font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
       background:
-        radial-gradient(circle at 15% 10%, rgba(45, 212, 191, 0.12), transparent 38%),
-        radial-gradient(circle at 85% 15%, rgba(245, 185, 66, 0.12), transparent 35%),
+        radial-gradient(circle at 15% 10%, rgba(45, 212, 191, 0.14), transparent 38%),
+        radial-gradient(circle at 85% 15%, rgba(245, 185, 66, 0.10), transparent 35%),
         var(--bg);
       color: var(--text);
       line-height: 1.6;
       min-height: 100vh;
     }
 
-    .wrap {
-      max-width: 1020px;
-      margin: 0 auto;
-      padding: 24px 16px 60px;
-    }
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 24px 16px 60px; }
 
     /* Top Nav */
     .nav {
@@ -48,221 +44,149 @@
       backdrop-filter: blur(12px);
       margin-bottom: 24px;
     }
-    .brand {
-      font-weight: 700;
-      font-size: 15px;
-      letter-spacing: 0.2px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--wa);
-      box-shadow: 0 0 10px var(--wa);
-    }
+    .brand { font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 10px var(--teal); }
     .nav-links { display: flex; gap: 10px; }
     .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 14px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      transition: 0.2s;
+      color: var(--muted); text-decoration: none; font-size: 14px;
+      padding: 6px 12px; border-radius: 999px; transition: 0.2s;
     }
     .nav-links a:hover { color: var(--text); background: rgba(255,255,255,0.06); }
 
-    /* Hero Bento */
-    .hero {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 16px;
-      margin-bottom: 20px;
-    }
+    /* Hero */
+    .hero { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; margin-bottom: 20px; }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 26px;
+      padding: 24px;
       backdrop-filter: blur(14px);
     }
-    .profile {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      margin-bottom: 16px;
-    }
+    .profile { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
     .photo {
-      width: 92px;
-      height: 92px;
-      border-radius: 22px;
-      object-fit: cover;
-      border: 2px solid var(--gold);
-      flex-shrink: 0;
+      width: 84px; height: 84px; border-radius: 20px;
+      object-fit: cover; border: 2px solid var(--teal); flex-shrink: 0;
     }
     .badge {
-      display: inline-block;
-      font-size: 12px;
-      color: var(--teal);
+      display: inline-block; font-size: 12px; color: var(--teal);
       border: 1px solid rgba(45, 212, 191, 0.35);
       background: rgba(45, 212, 191, 0.08);
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 6px;
+      padding: 3px 10px; border-radius: 999px; margin-bottom: 6px;
     }
-    h1 { font-size: 28px; line-height: 1.25; }
+    h1 { font-size: 27px; line-height: 1.25; }
     .sub { color: var(--muted); font-size: 15px; margin-top: 8px; }
 
-    .cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 20px;
-    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
     .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 12px 20px;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 15px;
-      text-decoration: none;
-      transition: transform 0.15s ease, opacity 0.15s ease;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 18px; border-radius: 12px; font-weight: 700; font-size: 14px;
+      text-decoration: none; cursor: pointer; border: none; transition: 0.15s;
     }
     .btn:hover { transform: translateY(-2px); opacity: 0.95; }
-    .btn-gold { background: var(--gold); color: #090d16; }
+    .btn-teal { background: var(--teal); color: #042f2e; }
     .btn-wa { background: var(--wa); color: #052e16; }
-    .btn-ghost {
-      background: rgba(255,255,255,0.06);
-      color: var(--text);
-      border: 1px solid var(--border);
+    .btn-ghost { background: rgba(255,255,255,0.06); color: var(--text); border: 1px solid var(--border); }
+
+    .quick-list { display: grid; gap: 10px; height: 100%; align-content: center; }
+    .stat { padding: 13px 15px; border-radius: 14px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); }
+    .stat small { color: var(--muted); display: block; font-size: 12px; }
+    .stat strong { font-size: 15px; color: var(--text); }
+
+    /* Live Interactive Demo */
+    .demo-section { margin: 22px 0; }
+    .demo-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .demo-head h2 { font-size: 21px; color: var(--teal); }
+    .demo-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .demo-btn {
+      background: rgba(255,255,255,0.05); color: var(--text);
+      border: 1px solid var(--border); padding: 9px 14px; border-radius: 10px;
+      font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.2s;
+    }
+    .demo-btn.active, .demo-btn:hover {
+      background: rgba(45, 212, 191, 0.16); border-color: var(--teal); color: var(--teal);
     }
 
-    /* Quick Stats Card */
-    .quick-list {
+    .flow {
       display: grid;
+      grid-template-columns: repeat(4, 1fr);
       gap: 12px;
-      height: 100%;
-      align-content: center;
+      margin-bottom: 16px;
     }
-    .stat {
-      padding: 14px 16px;
+    .node {
+      padding: 14px;
       border-radius: 14px;
       background: rgba(255,255,255,0.03);
       border: 1px solid var(--border);
+      transition: all 0.3s ease;
     }
-    .stat small { color: var(--muted); display: block; font-size: 12px; }
-    .stat strong { font-size: 16px; color: var(--text); }
+    .node.active {
+      background: rgba(45, 212, 191, 0.12);
+      border-color: var(--teal);
+      box-shadow: 0 0 18px rgba(45, 212, 191, 0.18);
+      transform: translateY(-2px);
+    }
+    .node.done { border-color: rgba(34, 197, 94, 0.5); }
+    .node span { font-size: 11px; color: var(--teal); font-weight: 700; letter-spacing: 0.4px; display: block; }
+    .node h4 { font-size: 14px; margin: 4px 0; }
+    .node p { font-size: 12px; color: var(--muted); }
+
+    .log-box {
+      background: #04070e;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      color: #a7f3d0;
+      min-height: 54px;
+    }
 
     /* Tabs */
     .tabs {
-      display: inline-flex;
-      gap: 6px;
-      padding: 5px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      margin: 12px 0 18px;
+      display: inline-flex; gap: 6px; padding: 5px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; margin: 12px 0 16px;
     }
     .tab-btn {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      padding: 10px 18px;
-      border-radius: 10px;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.2s;
+      background: transparent; border: none; color: var(--muted);
+      padding: 10px 18px; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer;
     }
-    .tab-btn.active {
-      background: rgba(245, 185, 66, 0.16);
-      color: var(--gold);
-    }
+    .tab-btn.active { background: rgba(45, 212, 191, 0.16); color: var(--teal); }
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
 
-    /* Service Grid */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
     .item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 18px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
     }
-    .item h3 { font-size: 17px; color: var(--text); }
-    .item p { font-size: 14px; color: var(--muted); }
-    .item a {
-      align-self: flex-start;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--teal);
-      text-decoration: none;
-    }
-    .item a:hover { text-decoration: underline; }
+    .item h3 { font-size: 16px; }
+    .item p { font-size: 13px; color: var(--muted); }
+    .item a { align-self: flex-start; font-size: 13px; font-weight: 600; color: var(--teal); text-decoration: none; }
 
-    /* 3-Step Workflow */
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-top: 16px;
-    }
-    .step {
-      padding: 16px;
-      border-radius: 14px;
-      background: rgba(45, 212, 191, 0.05);
-      border: 1px solid rgba(45, 212, 191, 0.2);
-    }
-    .step span {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--teal);
-      letter-spacing: 0.5px;
-    }
-    .step h4 { margin: 4px 0; font-size: 15px; }
-    .step p { font-size: 13px; color: var(--muted); }
-
-    /* Bottom Bento */
-    .bottom {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      margin-top: 20px;
-    }
+    .bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
     .social-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
-    .foot {
-      text-align: center;
-      color: var(--muted);
-      font-size: 13px;
-      margin-top: 32px;
-    }
+    .foot { text-align: center; color: var(--muted); font-size: 13px; margin-top: 32px; }
 
-    @media (max-width: 760px) {
-      .hero, .bottom, .steps { grid-template-columns: 1fr; }
+    @media (max-width: 780px) {
+      .hero, .bottom { grid-template-columns: 1fr; }
+      .flow { grid-template-columns: 1fr 1fr; }
       .nav-links { display: none; }
-      h1 { font-size: 24px; }
+    }
+    @media (max-width: 480px) {
+      .flow { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
   <div class="wrap">
     <nav class="nav">
-      <div class="brand"><span class="dot"></span> Nayem Telecom</div>
+      <div class="brand"><span class="dot"></span> Nayem Automation & Telecom</div>
       <div class="nav-links">
+        <a href="#demo">লাইভ ডেমো</a>
         <a href="#services">সেবাসমূহ</a>
-        <a href="#contact">ঠিকানা ও যোগাযোগ</a>
+        <a href="#contact">যোগাযোগ</a>
       </div>
     </nav>
 
@@ -271,117 +195,130 @@
         <div class="profile">
           <img class="photo" src="nayem.jpg" alt="Md. Nayem Hossen">
           <div>
-            <span class="badge">ডিজিটাল সেবা ও n8n অটোমেশন</span>
-            <h1>Nayem Telecom and Mobile Servicing</h1>
+            <span class="badge">n8n ও AI অটোমেশন স্পেশালিস্ট</span>
+            <h1>Nayem Telecom & Automation Hub</h1>
           </div>
         </div>
         <p class="sub">
-          মোবাইল সার্ভিসিং, ফটোকপি ও অনলাইন ডকুমেন্ট কাজের পাশাপাশি দোকান ও ফেসবুক পেজের জন্য <strong>n8n / AI অটোমেশন</strong> ও মেসেজিং বট সেটআপ।
+          আপনার ব্যবসা বা ফেসবুক পেজের <strong>মেসেজ রিপ্লাই, লিড কালেকশন, ফাইল/PDF ডেলিভারি ও অটো-পোস্টিং</strong> এখন n8n ও AI দিয়ে স্বয়ংক্রিয় করুন। পাশাপাশি ভানোর বাজারে রয়েছে মোবাইল সার্ভিসিং ও ডিজিটাল সেবা।
         </p>
         <div class="cta-row">
-          <a class="btn btn-gold" href="tel:+8801785534078">📞 কল করুন</a>
-          <a class="btn btn-wa" href="https://wa.me/8801785534078?text=Assalamu%20Alaikum%2C%20ami%20Nayem%20Telecom%20theke%20service%20ba%20automation%20samporke%20jante%20chai." target="_blank" rel="noopener">WhatsApp মেসেজ</a>
-          <a class="btn btn-ghost" href="https://maps.app.goo.gl/3GxaSbxidiGmyx4z8" target="_blank" rel="noopener">📍 লোকেশন</a>
+          <a class="btn btn-teal" href="#demo">▶ লাইভ ডেমো দেখুন</a>
+          <a class="btn btn-wa" href="https://wa.me/8801785534078?text=Assalamu%20Alaikum%2C%20ami%20n8n%20automation%20niye%20kotha%20bolte%20chai." target="_blank" rel="noopener">WhatsApp মেসেজ</a>
+          <a class="btn btn-ghost" href="tel:+8801785534078">📞 কল করুন</a>
         </div>
       </div>
 
       <div class="card quick-list">
         <div class="stat">
-          <small>ঠিকানা</small>
+          <small>মূল ফোকাস</small>
+          <strong>n8n • Make • Groq AI • Google Sheets</strong>
+        </div>
+        <div class="stat">
+          <small>ঠিকানা (দোকান)</small>
           <strong>ভানোর, বালিয়াডাঙ্গী, ঠাকুরগাঁও</strong>
         </div>
         <div class="stat">
-          <small>খোলার সময়</small>
-          <strong>প্রতিদিন সকাল ৯:০০ – রাত ৯:০০</strong>
-        </div>
-        <div class="stat">
-          <small>সরাসরি ফোন</small>
-          <strong>01785534078</strong>
+          <small>সরাসরি ফোন ও সময়</small>
+          <strong>01785534078 (সকাল ৯:০০ – রাত ৯:০০)</strong>
         </div>
       </div>
     </section>
 
+    <!-- Live Interactive n8n Demo -->
+    <section id="demo" class="card demo-section">
+      <div class="demo-head">
+        <h2>⚡ লাইভ ডেমো: অটোমেশন কীভাবে কাজ করে?</h2>
+        <span class="badge" style="margin:0;">ক্লিক করে নিজে টেস্ট করুন</span>
+      </div>
+      <div class="demo-btns">
+        <button class="demo-btn active" onclick="runDemo('reply', this)">💬 ১. অটো রিপ্লাই ও লিড</button>
+        <button class="demo-btn" onclick="runDemo('pdf', this)">📄 ২. অটো PDF ডেলিভারি</button>
+        <button class="demo-btn" onclick="runDemo('post', this)">📢 ৩. পেজ অটো-পোস্ট</button>
+      </div>
+
+      <div class="flow">
+        <div class="node" id="n1">
+          <span>ধাপ ০১</span>
+          <h4 id="t1">ট্রিগার (মেসেজ)</h4>
+          <p id="d1">কাস্টমার পেজে মেসেজ দিল</p>
+        </div>
+        <div class="node" id="n2">
+          <span>ধাপ ০২</span>
+          <h4 id="t2">n8n ও AI ব্রেন</h4>
+          <p id="d2">মেসেজ পড়ে চাহিদা বুঝল</p>
+        </div>
+        <div class="node" id="n3">
+          <span>ধাপ ০৩</span>
+          <h4 id="t3">Sheet / Drive</h4>
+          <p id="d3">তথ্য সংরক্ষণ বা ফাইল খোঁজা</p>
+        </div>
+        <div class="node" id="n4">
+          <span>ধাপ ০৪</span>
+          <h4 id="t4">অ্যাকশন সম্পন্ন</h4>
+          <p id="d4">তাৎক্ষণিক রিপ্লাই পাঠানো</p>
+        </div>
+      </div>
+
+      <div class="log-box" id="logBox">▶ উপরের যেকোনো বাটনে ক্লিক করে দেখুন n8n ওয়ার্কফ্লো কীভাবে সেকেন্ডের মধ্যে কাজ করে।</div>
+    </section>
+
     <section id="services">
       <div class="tabs">
-        <button class="tab-btn active" onclick="openTab('shop', this)">📱 দোকান ও ডকুমেন্ট</button>
-        <button class="tab-btn" onclick="openTab('auto', this)">⚡ n8n অটোমেশন</button>
+        <button class="tab-btn active" onclick="openTab('auto', this)">⚡ n8n অটোমেশন সার্ভিস</button>
+        <button class="tab-btn" onclick="openTab('shop', this)">📱 দোকান ও ডকুমেন্ট সেবা</button>
+      </div>
+
+      <!-- Automation First -->
+      <div id="auto" class="tab-panel active">
+        <div class="grid">
+          <div class="item">
+            <div>
+              <h3>Messenger / Telegram AI বট</h3>
+              <p>২৪ ঘণ্টা কাস্টমারের সাধারণ প্রশ্নের উত্তর এবং আগ্রহী কাস্টমারের নম্বর Google Sheets-এ জমা।</p>
+            </div>
+            <a href="https://wa.me/8801785534078?text=Messenger%2FTelegram%20AI%20bot%20er%20jonyo%20jogajog%20korchi." target="_blank" rel="noopener">সেটআপ চান →</a>
+          </div>
+          <div class="item">
+            <div>
+              <h3>অটো PDF / ফাইল ডেলিভারি</h3>
+              <p>নাম বা কোড লিখলেই Google Drive থেকে সঠিক PDF খুঁজে মেসেজে পাঠিয়ে দেওয়া।</p>
+            </div>
+            <a href="https://wa.me/8801785534078?text=Auto%20PDF%20delivery%20workflow%20niye%20jante%20chai." target="_blank" rel="noopener">সেটআপ চান →</a>
+          </div>
+          <div class="item">
+            <div>
+              <h3>সোশ্যাল মিডিয়া অটো-পোস্ট</h3>
+              <p>Google Sheets বা Drive-এ রাখা কনটেন্ট নির্দিষ্ট সময়ে স্বয়ংক্রিয়ভাবে পেজে পাবলিশ।</p>
+            </div>
+            <a href="https://wa.me/8801785534078?text=Facebook%20auto-posting%20automation%20lagbe." target="_blank" rel="noopener">সেটআপ চান →</a>
+          </div>
+        </div>
       </div>
 
       <!-- Shop Services -->
-      <div id="shop" class="tab-panel active">
+      <div id="shop" class="tab-panel">
         <div class="grid">
           <div class="item">
             <div>
               <h3>মোবাইল সার্ভিসিং</h3>
               <p>হার্ডওয়্যার ও সফটওয়্যার সমস্যা সমাধান এবং পুরাতন মোবাইল কেনা-বেচা।</p>
             </div>
-            <a href="https://wa.me/8801785534078?text=Mobile%20servicing%20ba%20phone%20kena-becha%20niye%20jante%20chai." target="_blank" rel="noopener">জানতে মেসেজ দিন →</a>
+            <a href="https://wa.me/8801785534078?text=Mobile%20servicing%20niye%20jante%20chai." target="_blank" rel="noopener">মেসেজ দিন →</a>
           </div>
           <div class="item">
             <div>
               <h3>ফটোকপি ও প্রিন্টিং</h3>
-              <p>সাদা-কালো ও রঙিন প্রিন্ট, ফটোকপি এবং জরুরি পাসপোর্ট সাইজ ছবি।</p>
+              <p>সাদা-কালো ও রঙিন প্রিন্ট, ফটোকপি এবং পাসপোর্ট সাইজ ছবি।</p>
             </div>
-            <a href="https://wa.me/8801785534078?text=Photocopy%2C%20printing%20ba%20chobi%20korte%20chai." target="_blank" rel="noopener">জানতে মেসেজ দিন →</a>
+            <a href="https://wa.me/8801785534078?text=Photocopy%20ba%20printing%20lagbe." target="_blank" rel="noopener">মেসেজ দিন →</a>
           </div>
           <div class="item">
             <div>
-              <h3>NID ও অনলাইন ডকুমেন্ট</h3>
-              <p>ডকুমেন্ট সংশোধন, প্রিন্ট, ফর্ম পূরণ ও প্রয়োজনীয় ডিজিটাল কাগজপত্র।</p>
+              <h3>NID ও অনলাইন আবেদন</h3>
+              <p>অনলাইন ডকুমেন্ট কাজ, রিচার্জ এবং চাকরি/শিক্ষামূলক আবেদন।</p>
             </div>
-            <a href="https://wa.me/8801785534078?text=NID%20ba%20online%20document%20kajer%20jonyo%20jogajog%20korchi." target="_blank" rel="noopener">জানতে মেসেজ দিন →</a>
-          </div>
-          <div class="item">
-            <div>
-              <h3>রিচার্জ ও অনলাইন আবেদন</h3>
-              <p>সব অপারেটরের মোবাইল রিচার্জ, চাকরির ও শিক্ষামূলক অনলাইন আবেদন।</p>
-            </div>
-            <a href="https://wa.me/8801785534078?text=Online%20abedon%20ba%20digital%20service%20lagbe." target="_blank" rel="noopener">জানতে মেসেজ দিন →</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Automation Services -->
-      <div id="auto" class="tab-panel">
-        <div class="grid">
-          <div class="item">
-            <div>
-              <h3>Messenger ও Telegram বট</h3>
-              <p>কাস্টমারের সাধারণ প্রশ্নের তাৎক্ষণিক অটো-রিপ্লাই ও লিড কালেকশন।</p>
-            </div>
-            <a href="https://wa.me/8801785534078?text=Ami%20Messenger%2FTelegram%20auto-reply%20bot%20er%20demo%20dekhte%20chai." target="_blank" rel="noopener">ডেমো চান →</a>
-          </div>
-          <div class="item">
-            <div>
-              <h3>অটো PDF / ফাইল ডেলিভারি</h3>
-              <p>মেসেজ বা কোড অনুযায়ী Google Drive থেকে সঠিক ফাইল খুঁজে পাঠানো।</p>
-            </div>
-            <a href="https://wa.me/8801785534078?text=Auto%20PDF%2Ffile%20delivery%20workflow%20niye%20jante%20chai." target="_blank" rel="noopener">ডেমো চান →</a>
-          </div>
-          <div class="item">
-            <div>
-              <h3>অটো পেজ পোস্টিং</h3>
-              <p>Google Sheets বা Drive থেকে নির্দিষ্ট সময়ে Facebook পেজে পোস্ট।</p>
-            </div>
-            <a href="https://wa.me/8801785534078?text=Facebook%20auto-posting%20automation%20niye%20jante%20chai." target="_blank" rel="noopener">ডেমো চান →</a>
-          </div>
-        </div>
-
-        <div class="steps">
-          <div class="step">
-            <span>ধাপ ০১</span>
-            <h4>মেসেজ বা রিকোয়েস্ট</h4>
-            <p>কাস্টমার Messenger, Telegram বা ফর্মে মেসেজ পাঠায়।</p>
-          </div>
-          <div class="step">
-            <span>ধাপ ০২</span>
-            <h4>n8n ও AI প্রসেসিং</h4>
-            <p>ওয়ার্কফ্লো স্বয়ংক্রিয়ভাবে প্রশ্ন বোঝে ও ডেটা যাচাই করে।</p>
-          </div>
-          <div class="step">
-            <span>ধাপ ০৩</span>
-            <h4>রিপ্লাই ও Sheet আপডেট</h4>
-            <p>তাৎক্ষণিক উত্তর/PDF পাঠায় এবং তথ্য Google Sheets-এ রাখে।</p>
+            <a href="https://wa.me/8801785534078?text=NID%20ba%20online%20abedon%20korte%20chai." target="_blank" rel="noopener">মেসেজ দিন →</a>
           </div>
         </div>
       </div>
@@ -390,15 +327,14 @@
     <section id="contact" class="bottom">
       <div class="card">
         <h3>📍 সরাসরি দেখা করুন</h3>
-        <p class="sub">ভানোর, বালিয়াডাঙ্গী, ঠাকুরগাঁও। প্রতিদিন সকাল ৯:০০ থেকে রাত ৯:০০ পর্যন্ত খোলা।</p>
+        <p class="sub">ভানোর, বালিয়াডাঙ্গী, ঠাকুরগাঁও। প্রতিদিন সকাল ৯:০০ – রাত ৯:০০।</p>
         <div class="cta-row">
           <a class="btn btn-ghost" href="https://maps.app.goo.gl/3GxaSbxidiGmyx4z8" target="_blank" rel="noopener">Google Maps-এ খুলুন</a>
         </div>
       </div>
-
       <div class="card">
         <h3>🌐 আমাদের সাথে থাকুন</h3>
-        <p class="sub">নতুন সার্ভিস, আপডেট ও অটোমেশন ডেমো দেখতে ফলো করুন।</p>
+        <p class="sub">নতুন n8n ওয়ার্কফ্লো ডেমো ও আপডেট দেখতে ফলো করুন।</p>
         <div class="social-row">
           <a class="btn btn-ghost" href="https://www.facebook.com/nayem.send" target="_blank" rel="noopener">Facebook</a>
           <a class="btn btn-ghost" href="https://www.youtube.com/@MdNayemHossen-d9k" target="_blank" rel="noopener">YouTube</a>
@@ -406,10 +342,86 @@
       </div>
     </section>
 
-    <div class="foot">© 2026 Nayem Telecom and Mobile Servicing</div>
+    <div class="foot">© 2026 Nayem Telecom & Automation Hub</div>
   </div>
 
   <script>
+    const demos = {
+      reply: {
+        steps: [
+          ["Messenger মেসেজ", "কাস্টমার লিখল: 'দাম কত?'"],
+          ["n8n + Groq AI", "প্রশ্ন বুঝে উত্তর তৈরি করল"],
+          ["Google Sheets", "কাস্টমারের নাম/নম্বর জমা হলো"],
+          ["অটো রিপ্লাই", "২ সেকেন্ডে উত্তর পৌঁছে গেল"]
+        ],
+        logs: [
+          "⏳ [১/৪] কাস্টমার মেসেজ পাওয়া গেছে: 'দাম কত?'",
+          "🤖 [২/৪] n8n Webhook → Groq AI উত্তর জেনারেট করছে...",
+          "📊 [৩/৪] Google Sheets-এ নতুন লিড সেভ হয়েছে।",
+          "✅ [৪/৪] সম্পন্ন! কাস্টমারকে সঠিক দাম ও ঠিকানা পাঠিয়ে দেওয়া হয়েছে।"
+        ]
+      },
+      pdf: {
+        steps: [
+          ["রিকোয়েস্ট কোড", "মেসেজে মৌজা/ফাইল কোড এল"],
+          ["n8n সার্চ লজিক", "সঠিক নাম ও ফাইল ফিল্টার করল"],
+          ["Google Drive", "সংশ্লিষ্ট PDF ফাইল খুঁজে বের করল"],
+          ["ডেলিভারি", "কাস্টমারকে PDF লিংক পাঠানো হলো"]
+        ],
+        logs: [
+          "⏳ [১/৪] ইনকামিং রিকোয়েস্ট পাওয়া গেছে।",
+          "🔍 [২/৪] n8n দিয়ে ফাইলের নাম ও ডেটা যাচাই চলছে...",
+          "📁 [৩/৪] Google Drive-এ সঠিক PDF পাওয়া গেছে।",
+          "✅ [৪/৪] সম্পন্ন! কাস্টমারের ইনবক্সে PDF ডেলিভার করা হয়েছে।"
+        ]
+      },
+      post: {
+        steps: [
+          ["Schedule ট্রিগার", "নির্দিষ্ট সময় (যেমন রাত ৮টা) হলো"],
+          ["Google Sheets", "পরবর্তী পোস্টের টেক্সট ও ছবি নিল"],
+          ["AI ক্যাপশন", "ক্যাপশন ও হ্যাশট্যাগ সাজালো"],
+          ["Facebook Page", "পোস্ট লাইভ হয়ে গেল"]
+        ],
+        logs: [
+          "⏳ [১/৪] শিডিউল ট্রিগার চালু হয়েছে (রাত ৮:০০)।",
+          "📄 [২/৪] Google Sheets থেকে 'Pending' পোস্ট পড়া হচ্ছে...",
+          "✨ [৩/৪] AI দিয়ে ক্যাপশন ও ফরম্যাট ঠিক করা হলো।",
+          "✅ [৪/৪] সম্পন্ন! Facebook পেজে পোস্ট পাবলিশ ও শিট আপডেট হয়েছে।"
+        ]
+      }
+    };
+
+    let timerIds = [];
+
+    function runDemo(key, btn) {
+      timerIds.forEach(clearTimeout);
+      timerIds = [];
+      document.querySelectorAll('.demo-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+
+      const data = demos[key];
+      const nodes = [1, 2, 3, 4].map(i => document.getElementById('n' + i));
+      const logBox = document.getElementById('logBox');
+
+      nodes.forEach((n, i) => {
+        n.classList.remove('active', 'done');
+        document.getElementById('t' + (i + 1)).textContent = data.steps[i][0];
+        document.getElementById('d' + (i + 1)).textContent = data.steps[i][1];
+      });
+
+      data.logs.forEach((msg, i) => {
+        const id = setTimeout(() => {
+          nodes.forEach((n, idx) => {
+            n.classList.remove('active');
+            if (idx < i) n.classList.add('done');
+          });
+          nodes[i].classList.add('active');
+          logBox.textContent = msg;
+        }, i * 750);
+        timerIds.push(id);
+      });
+    }
+
     function openTab(id, btn) {
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
